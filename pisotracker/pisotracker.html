@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PisoTracker — Student Budget Ledger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BG BLOBS -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Done!</div>
+
+<!-- NAV-->
+<nav>
+  <a class="nav-logo" onclick="showPage('landing')">
+    <div class="coin">₱</div>
+    Piso<span class="logo-accent">Tracker</span>
+  </a>
+  <div class="nav-links">
+    <a class="btn-ghost" onclick="showPage('landing')"   id="nav-landing">Home</a>
+    <a class="btn-ghost" onclick="showPage('allowance')" id="nav-allowance">Allowance</a>
+    <a class="btn-ghost" onclick="showPage('expenses')"  id="nav-expenses">Expenses</a>
+    <a class="btn-ghost" onclick="showPage('records')"   id="nav-records">Records</a>
+    <a class="btn-ghost" onclick="showPage('login')"     id="nav-login">Log In</a>
+    <a class="btn-primary-nav" onclick="showPage('register')" id="nav-register">Sign Up</a>
+  </div>
+</nav>
+
+<!-- PAGE 1 — LANDING -->
+<div id="landing" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Free for students &nbsp;·&nbsp; No sign-up required
+    </div>
+    <h1>
+      Track Every<br>
+      <span class="accent">Piso.</span>
+      <span class="tagline">Budget smarter. Stress less. Since today.</span>
+    </h1>
+    <p class="hero-desc">
+      PisoTracker is a simple web-based budget ledger built for Filipino students.
+      Record your allowance, log daily expenses by category, and always know
+      where every peso of yours goes.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-lg primary" onclick="showPage('allowance')">Start Tracking — It's Free</a>
+      <a class="btn-lg outline" onclick="showPage('login')">I already have an account</a>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num">₱0</div><div class="stat-label">Cost to use</div></div>
+    <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Expense categories</div></div>
+    <div class="stat-item"><div class="stat-num">SDG</div><div class="stat-label">Aligned project</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Student-focused</div></div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">What You Get</div>
+    <h2 class="section-title">Everything you need. Nothing you don't.</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">Allowance Ledger</div>
+        <p class="feat-desc">Record your allowance or income, set a 15-day or 30-day period, and see your daily budget at a glance without any math.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏷️</div>
+        <div class="feat-title">Expense Categories</div>
+        <p class="feat-desc">Tag each expense to a category — food, transport, school supplies, health, and more — so you see where every peso actually goes.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Spending Summary</div>
+        <p class="feat-desc">See your total spending and balance in real time. Category bars visualise which habits eat the most of your allowance.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📜</div>
+        <div class="feat-title">Full Records Book</div>
+        <p class="feat-desc">Browse your complete history of allowances and expenses. Filter by type, track your running balance, and stay firmly in control.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDG SECTION -->
+  <section class="sdg-section" id="sdg">
+    <div class="sdg-inner">
+      <div class="section-label">Sustainable Development Goals</div>
+      <h2 class="section-title">Built with purpose.</h2>
+      <div class="sdg-cards">
+        <div class="sdg-card">
+          <div class="sdg-number">04</div>
+          <div class="sdg-name">Quality Education</div>
+          <p class="sdg-desc">PisoTracker improves financial literacy among students, giving them practical money management skills that last a lifetime.</p>
+        </div>
+        <div class="sdg-card">
+          <div class="sdg-number">12</div>
+          <div class="sdg-name">Responsible Consumption</div>
+          <p class="sdg-desc">By making spending visible, PisoTracker encourages mindful, responsible financial decisions and reduces unnecessary waste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section class="team-section" id="team">
+    <div class="section-label">The Team</div>
+    <h2 class="section-title">Built by students, for students.</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">CM</div>
+        <div class="team-name">Charles Mong</div>
+        <div class="team-role">Documentator<br>2025-00740</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">JV</div>
+        <div class="team-name">Jerico Villacorta</div>
+        <div class="team-role">Programmer<br>2025-00931</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">HC</div>
+        <div class="team-name">Harvey Cuenco</div>
+        <div class="team-role">Sponsor<br>2025-00864</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AE</div>
+        <div class="team-name">Allan Roy Eturma</div>
+        <div class="team-role">Analyst<br>2025-00853</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <strong style="color:var(--sepia)">PisoTracker</strong> — Student Budget Ledger &nbsp;·&nbsp; For educational use only
+    </div>
+    <div style="display:flex;gap:24px">
+      <a onclick="showPage('landing')">Home</a>
+      <a onclick="showPage('allowance')">Allowance</a>
+      <a onclick="showPage('expenses')">Expenses</a>
+      <a onclick="showPage('records')">Records</a>
+    </div>
+  </footer>
+</div>
+
+<!-- PAGE 2 — ALLOWANCE-->
+<div id="allowance" class="page">
+  <div class="inner-page">
+
+    <div class="page-header">
+      <div class="section-label">Income Ledger</div>
+      <h2>My Allowance Book</h2>
+      <p>Record your allowance or income and see how far it must stretch over 15 or 30 days.</p>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="summary-cards">
+      <div class="summary-card">
+        <div class="card-icon">💰</div>
+        <div class="card-label">Current Allowance</div>
+        <div class="card-value" id="total-allowance">₱0.00</div>
+        <div class="card-sub">latest entry</div>
+      </div>
+      <div class="summary-card">
+        <div class="card-icon">📅</div>
+        <div class="card-label">Daily Budget</div>
+        <div class="card-value" id="daily-budget">₱0.00</div>
+        <div class="card-sub" id="period-label">per day</div>
+      </div>
+      <div class="summary-card card-green">
+        <div class="card-icon">⏳</div>
+        <div class="card-label">Days Remaining</div>
+        <div class="card-value" id="days-remaining">—</div>
+        <div class="card-sub" id="days-sub">set a start date above</div>
+      </div>
+      <div class="summary-card">
+        <div class="card-icon">🏦</div>
+        <div class="card-label">Est. Remaining</div>
+        <div class="card-value" id="balance-remaining">₱0.00</div>
+        <div class="card-sub">allowance minus expenses</div>
+      </div>
+    </div>
+
+    <!-- Add allowance form -->
+    <div class="form-panel">
+      <h3>＋ <span>Add Allowance Entry</span></h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="al-amount">Amount (₱)</label>
+          <input type="number" id="al-amount" placeholder="e.g. 1500" min="0" step="0.01"/>
+        </div>
+        <div class="form-group">
+          <label for="al-date">Date Received</label>
+          <input type="date" id="al-date"/>
+        </div>
+        <div class="form-group">
+          <label for="al-period">Budget Period</label>
+          <select id="al-period">
+            <option value="15">15 Days — Semi-monthly</option>
+            <option value="30">30 Days — Monthly</option>
+            <option value="7">7 Days — Weekly</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="al-source">Source / Note</label>
+          <input type="text" id="al-source" placeholder="e.g. Parents, Part-time job"/>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addAllowance()">＋ Record Allowance</button>
+    </div>
+
+    <!-- Allowance history -->
+    <div class="entries-section">
+      <h3>📜 Allowance History</h3>
+      <div class="entry-list" id="allowance-list">
+        <div class="empty-state">
+          <span class="empty-icon">💵</span>
+          <p>No allowance entries yet.<br>Record your first one above.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE 3 — EXPENSES-->
+<div id="expenses" class="page">
+  <div class="inner-page">
+
+    <div class="page-header">
+      <div class="section-label">Expenditure Ledger</div>
+      <h2>My Expense Record</h2>
+      <p>Log every peso you spend and see exactly which categories consume your allowance.</p>
+    </div>
+
+    <!-- Category totals grid -->
+    <div class="section-label" style="margin-bottom:12px">Spending by Category</div>
+    <div class="category-grid" id="category-grid">
+      <!-- rendered by JS -->
+    </div>
+
+    <!-- Add expense form -->
+    <div class="form-panel">
+      <h3>＋ <span>Record an Expense</span></h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ex-amount">Amount (₱)</label>
+          <input type="number" id="ex-amount" placeholder="e.g. 75" min="0" step="0.01"/>
+        </div>
+        <div class="form-group">
+          <label for="ex-date">Date</label>
+          <input type="date" id="ex-date"/>
+        </div>
+        <div class="form-group">
+          <label for="ex-cat">Category</label>
+          <select id="ex-cat">
+            <option value="Food">🍚 Food &amp; Drinks</option>
+            <option value="Transport">🚌 Transport</option>
+            <option value="School">📚 School Supplies</option>
+            <option value="Shopping">🛍️ Shopping &amp; Things</option>
+            <option value="Health">💊 Health &amp; Medicine</option>
+            <option value="Entertainment">🎭 Entertainment</option>
+            <option value="Load">📱 Load &amp; Internet</option>
+            <option value="Other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ex-desc">Description</label>
+          <input type="text" id="ex-desc" placeholder="e.g. Lunch at school canteen"/>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addExpense()">＋ Record Expense</button>
+    </div>
+
+    <!-- Expense list -->
+    <div class="entries-section">
+      <h3>🧾 Expense Entries</h3>
+      <div class="entry-list" id="expense-list">
+        <div class="empty-state">
+          <span class="empty-icon">🧾</span>
+          <p>No expenses recorded yet.<br>Log your first one above.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE 4 — RECORDS-->
+<div id="records" class="page">
+  <div class="inner-page">
+
+    <div class="page-header">
+      <div class="section-label">Full Ledger</div>
+      <h2>The Records Book</h2>
+      <p>A complete chronological history of your allowances and expenses with a running balance.</p>
+    </div>
+
+    <!-- Balance overview -->
+    <div class="balance-total">
+      <div>
+        <div class="bal-label">Running Balance</div>
+        <div class="bal-value positive" id="running-balance">₱0.00</div>
+      </div>
+      <div class="bal-split">
+        <div class="bal-col">
+          <div class="col-label in">Total Income</div>
+          <div class="col-value in" id="rec-total-in">₱0.00</div>
+        </div>
+        <div class="bal-col">
+          <div class="col-label out">Total Expenses</div>
+          <div class="col-value out" id="rec-total-out">₱0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterRecords('all', this)">All Entries</button>
+      <button class="filter-tab" onclick="filterRecords('allowance', this)">Allowance Only</button>
+      <button class="filter-tab" onclick="filterRecords('expense', this)">Expenses Only</button>
+    </div>
+
+    <!-- Records list -->
+    <div class="entry-list" id="records-list">
+      <div class="empty-state">
+        <span class="empty-icon">📖</span>
+        <p>No records yet.<br>Start by recording your allowance and expenses.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!--PAGE 5 — LOGIN -->
+<div id="login" class="page">
+  <div class="auth-page">
+    <div class="auth-container">
+      <a class="auth-back" onclick="showPage('landing')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to home
+      </a>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="coin">₱</div>
+          Piso<span class="logo-accent">Tracker</span>
+        </div>
+        <div class="step-dots"><span class="active"></span><span></span></div>
+        <div class="auth-title">Welcome back</div>
+        <p class="auth-sub">Log in to continue tracking your expenses.</p>
+        <div class="form-group">
+          <label for="login-email">Email address</label>
+          <input type="email" id="login-email" placeholder="villacorta.jerico@dnsc.edu.ph"/>
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••"/>
+          <p class="input-hint">Forgot your password? Contact your group admin.</p>
+        </div>
+        <div class="check-group" style="margin-bottom:24px">
+          <input type="checkbox" id="remember"/>
+          <label class="check-label" for="remember">Keep me logged in on this device</label>
+        </div>
+        <button class="btn-submit">Log In →</button>
+        <div class="auth-divider">or</div>
+        <div class="auth-switch">
+          Don't have an account? <a onclick="showPage('register')">Create one — it's free</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 — REGISTER-->
+<div id="register" class="page">
+  <div class="auth-page">
+    <div class="auth-container">
+      <a class="auth-back" onclick="showPage('landing')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to home
+      </a>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="coin">₱</div>
+          Piso<span class="logo-accent">Tracker</span>
+        </div>
+        <div class="step-dots"><span class="done"></span><span class="active"></span></div>
+        <div class="auth-title">Create account</div>
+        <p class="auth-sub">Start managing your allowance today. Free forever.</p>
+        <div class="info-alert">
+          <span>✦</span>
+          PisoTracker is intended for educational and personal use. No payment required.
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-first">First name</label>
+            <input type="text" id="reg-first" placeholder="Jerico"/>
+          </div>
+          <div class="form-group">
+            <label for="reg-last">Last name</label>
+            <input type="text" id="reg-last" placeholder="Villacorta"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">School email</label>
+          <input type="email" id="reg-email" placeholder="villacorta.jerico@dnsc.edu.ph"/>
+          <p class="input-hint">Use your school or personal email address.</p>
+        </div>
+        <div class="form-group">
+          <label for="reg-school">School / University</label>
+          <input type="text" id="reg-school" placeholder="e.g. Davao Del Norte State College"/>
+        </div>
+        <div class="form-group">
+          <label for="reg-allowance">Allowance per period (₱)</label>
+          <input type="text" id="reg-allowance" placeholder="e.g. 1500"/>
+          <p class="input-hint">Used to set your budget limit. You can change this later.</p>
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Password</label>
+          <input type="password" id="reg-pass" placeholder="Create a strong password"/>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <p class="input-hint">At least 8 characters recommended.</p>
+        </div>
+        <div class="form-group">
+          <label for="reg-pass2">Confirm password</label>
+          <input type="password" id="reg-pass2" placeholder="Re-enter your password"/>
+        </div>
+        <div class="check-group">
+          <input type="checkbox" id="terms"/>
+          <label class="check-label" for="terms">
+            I understand PisoTracker is a student project for educational use only and does not store or share my data externally.
+          </label>
+        </div>
+        <button class="btn-submit">Create My Account ₱</button>
+        <div class="auth-divider">already registered?</div>
+        <div class="auth-switch">
+          <a onclick="showPage('login')">Log in to your account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
